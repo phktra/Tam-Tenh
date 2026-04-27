@@ -1,0 +1,306 @@
+:root {
+  --brand-dark: #111827;
+  --brand-accent: #b48a46;
+  --brand-light: #f8fafc;
+  --brand-muted: #6b7280;
+  --surface: #ffffff;
+  --border: #e5e7eb;
+  --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.06);
+  --shadow-md: 0 10px 24px rgba(17, 24, 39, 0.08);
+  --card-radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  background-color: var(--brand-light);
+  color: var(--brand-dark);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+/* Navbar */
+.navbar {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(8px);
+  padding: 0.85rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar-brand {
+  font-family: "Playfair Display", serif;
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--brand-dark) !important;
+  letter-spacing: -0.3px;
+}
+
+.navbar-brand span {
+  color: var(--brand-accent);
+}
+
+.nav-link {
+  color: #374151 !important;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--brand-dark) !important;
+}
+
+.cart-btn {
+  background: var(--brand-dark);
+  color: #fff !important;
+  border-radius: 999px;
+  padding: 0.5rem 1rem !important;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.cart-btn:hover {
+  background: #0b1220;
+  transform: translateY(-1px);
+  color: #fff !important;
+}
+
+.cart-badge {
+  background: #f59e0b;
+  color: #111827;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 2px 7px;
+  margin-left: 0.35rem;
+}
+
+/* Category Pills */
+.category-bar {
+  background: transparent;
+  border-bottom: 1px solid var(--border);
+  padding: 0.8rem 0;
+}
+
+.category-pill {
+  display: inline-block;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #4b5563;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  margin: 3px;
+  transition: all 0.2s ease;
+  background: var(--surface);
+}
+
+.category-pill:hover,
+.category-pill.active {
+  background: #111827;
+  color: #fff;
+  border-color: #111827;
+}
+
+/* Product Cards */
+.product-card {
+  background: var(--surface);
+  border-radius: var(--card-radius);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.product-card-img {
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: #f9fafb;
+  border-bottom: 1px solid var(--border);
+}
+
+.product-card-img img {
+  max-height: 165px;
+  max-width: 100%;
+  object-fit: contain;
+  transition: transform 0.2s ease;
+}
+
+.product-card:hover .product-card-img img {
+  transform: scale(1.03);
+}
+
+.product-card-body {
+  padding: 1rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-category-tag {
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--brand-muted);
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.product-title {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--brand-dark);
+  line-height: 1.4;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.product-price {
+  font-family: "Playfair Display", serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--brand-dark);
+  margin-top: 0.6rem;
+}
+
+.product-rating {
+  font-size: 0.78rem;
+  color: var(--brand-muted);
+}
+
+.product-rating .bi-star-fill {
+  color: #f59e0b;
+}
+
+.btn-add-cart {
+  background: #111827;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.62rem 0.95rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  width: 100%;
+  margin-top: 0.85rem;
+  transition: all 0.2s ease;
+}
+
+.btn-add-cart:hover {
+  background: #1f2937;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.btn-add-cart.added {
+  background: #15803d;
+  color: #fff;
+}
+
+/* Page header */
+.page-hero {
+  background: transparent;
+  color: var(--brand-dark);
+  padding: 2rem 0 1rem;
+  margin-bottom: 1.2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-hero h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.page-hero p {
+  color: var(--brand-muted);
+  margin: 0.25rem 0 0;
+  font-size: 0.92rem;
+}
+
+/* Footer */
+footer {
+  background: #0f172a;
+  color: rgba(255, 255, 255, 0.65);
+  padding: 2rem 0;
+  margin-top: 3.5rem;
+  font-size: 0.85rem;
+}
+
+footer a {
+  color: #fbbf24;
+  text-decoration: none;
+}
+
+/* Shared polish for page cards/forms */
+.cart-table-wrap,
+.order-summary,
+.checkout-card,
+.order-summary-sidebar,
+.product-image-wrap {
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-control,
+.form-select {
+  border-color: var(--border) !important;
+  background: #fff !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #9ca3af !important;
+  box-shadow: 0 0 0 3px rgba(156, 163, 175, 0.2) !important;
+}
+
+/* Toast */
+.toast-container {
+  z-index: 9999;
+}
+
+/* Unify page-specific action buttons */
+.btn-detail-cart,
+.btn-checkout,
+.btn-place-order {
+  background: #111827 !important;
+  color: #fff !important;
+  border: 1px solid #111827 !important;
+}
+
+.btn-detail-cart:hover,
+.btn-checkout:hover,
+.btn-place-order:hover {
+  background: #1f2937 !important;
+  color: #fff !important;
+}
+
+.btn-wishlist {
+  border-color: var(--border) !important;
+}
+
+.related-section {
+  background: transparent !important;
+  border-top: 1px solid var(--border) !important;
+}

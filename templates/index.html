@@ -1,0 +1,219 @@
+{% extends "layout/master.html" %}
+
+{% block title %}Tam Tenh — All Products{% endblock %}
+
+{% block extra_css %}
+<style>
+  .hero-banner {
+    background: #ffffff;
+    color: var(--brand-dark);
+    padding: 2.2rem 0 1.8rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-banner h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.25rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .hero-banner h1 em {
+    font-style: normal;
+    color: var(--brand-accent);
+  }
+  .hero-banner p {
+    color: var(--brand-muted);
+    font-size: 0.96rem;
+    max-width: 480px;
+  }
+  .hero-stat {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--brand-dark);
+  }
+  .hero-stat span {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    color: var(--brand-muted);
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: -2px;
+  }
+
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  .products-grid {
+    padding: 1.6rem 0 2.8rem;
+  }
+
+  .sort-bar {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+
+  .sort-bar label {
+    font-size: 0.82rem;
+    color: var(--brand-muted);
+    font-weight: 500;
+    margin: 0;
+  }
+
+  .sort-bar select {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.3rem 0.7rem;
+    font-size: 0.82rem;
+    font-family: 'DM Sans', sans-serif;
+    background: #fff;
+    color: var(--brand-dark);
+    cursor: pointer;
+  }
+
+  .product-count {
+    font-size: 0.82rem;
+    color: var(--brand-muted);
+    margin-left: auto;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 5rem 2rem;
+    color: var(--brand-muted);
+  }
+  .empty-state i { font-size: 4rem; color: #ddd; display: block; margin-bottom: 1rem; }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero Banner -->
+<div class="hero-banner">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <h1>Discover <em>Amazing</em><br>Products</h1>
+        <p class="mt-2 mb-4">Browse our curated collection of top-quality items across all categories.</p>
+        <a href="#products" class="btn btn-dark rounded-pill px-4">
+          Shop Now <i class="bi bi-arrow-down ms-1"></i>
+        </a>
+      </div>
+      <div class="col-lg-5 mt-4 mt-lg-0">
+        <div class="d-flex gap-4 justify-content-lg-end flex-wrap">
+          <div>
+            <div class="hero-stat">{{ products|length }}<span>Products</span></div>
+          </div>
+          <div>
+            <div class="hero-stat">{{ categories|length }}<span>Categories</span></div>
+          </div>
+          <div>
+            <div class="hero-stat">Free<span>Shipping</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Products Grid -->
+<div class="products-grid" id="products">
+  <div class="container">
+
+    <!-- Sort / filter bar -->
+    <div class="sort-bar">
+      <label><i class="bi bi-funnel me-1"></i> Sort by:</label>
+      <select id="sortSelect" onchange="sortProducts(this.value)">
+        <option value="default">Featured</option>
+        <option value="price-asc">Price: Low → High</option>
+        <option value="price-desc">Price: High → Low</option>
+        <option value="rating">Top Rated</option>
+      </select>
+      <span class="product-count" id="productCount">{{ products|length }} items</span>
+    </div>
+
+    {% if products %}
+    <div class="row g-3" id="productsGrid">
+      {% for product in products %}
+      <div class="col-6 col-md-4 col-lg-3 product-item"
+           data-price="{{ product.price }}"
+           data-rating="{{ product.rating.rate if product.rating else 0 }}">
+        <div class="product-card">
+          <a href="{{ url_for('product_detail', product_id=product.id) }}" class="text-decoration-none">
+            <div class="product-card-img">
+              <img src="{{ product.image }}" alt="{{ product.title }}" loading="lazy" />
+            </div>
+          </a>
+          <div class="product-card-body">
+            <div class="product-category-tag">{{ product.category }}</div>
+            <a href="{{ url_for('product_detail', product_id=product.id) }}" class="text-decoration-none">
+              <div class="product-title">{{ product.title }}</div>
+            </a>
+            <div class="d-flex align-items-center justify-content-between mt-2">
+              <div class="product-price">${{ "%.2f"|format(product.price) }}</div>
+              {% if product.rating %}
+              <div class="product-rating">
+                <i class="bi bi-star-fill"></i> {{ product.rating.rate }}
+                <span class="text-muted">({{ product.rating.count }})</span>
+              </div>
+              {% endif %}
+            </div>
+            <button class="btn-add-cart"
+                    onclick='handleAddToCart(this, {{ product.id }}, {{ product.price|tojson }}, {{ product.image|tojson }}, {{ product.title|tojson }})'>
+              <i class="bi bi-bag-plus me-1"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <i class="bi bi-box-seam"></i>
+      <h4>No products found</h4>
+      <p>Try a different category or <a href="{{ url_for('index') }}">view all products</a>.</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  function handleAddToCart(btn, id, price, image, title) {
+    btn.disabled = true;
+    btn.classList.add('added');
+    btn.innerHTML = '<i class="bi bi-check-lg me-1"></i> Added!';
+    addToCart({ id, price, image, title });
+    setTimeout(() => {
+      btn.disabled = false;
+      btn.classList.remove('added');
+      btn.innerHTML = '<i class="bi bi-bag-plus me-1"></i> Add to Cart';
+    }, 1800);
+  }
+
+  function sortProducts(val) {
+    const grid = document.getElementById('productsGrid');
+    const items = Array.from(grid.querySelectorAll('.product-item'));
+    items.sort((a, b) => {
+      if (val === 'price-asc') return parseFloat(a.dataset.price) - parseFloat(b.dataset.price);
+      if (val === 'price-desc') return parseFloat(b.dataset.price) - parseFloat(a.dataset.price);
+      if (val === 'rating') return parseFloat(b.dataset.rating) - parseFloat(a.dataset.rating);
+      return 0;
+    });
+    items.forEach(i => grid.appendChild(i));
+  }
+</script>
+{% endblock %}
